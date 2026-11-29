@@ -78,4 +78,5 @@ test('a single-letter initial before a capitalized name is not a sentence end', 
   const text = 'He was escorted by Officer R. Villegas and a second officer. Reversed, in an opinion by Judge W. Fletcher. The vote was close.';
   assert.deepEqual(sentences(text), ['He was escorted by Officer R. Villegas and a second officer.', 'Reversed, in an opinion by Judge W. Fletcher.', 'The vote was close.']);
   assert.equal(firstSentence('Deputy J. Smith arrived. He stopped.'), 'Deputy J. Smith arrived.');
+  assert.deepEqual(sentences('He received a grade of F. A new trial was ordered.'), ['He received a grade of F.', 'A new trial was ordered.']);
 });
