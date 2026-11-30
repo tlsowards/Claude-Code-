@@ -1,4 +1,18 @@
-# Never commit course rosters, student posts, or drafts containing student work.
+node_modules
+dist
+dev-dist
+.env
+.env.local
+*.log
+.DS_Store
+*.tsbuildinfo
+audio-out
+
+# Private guardrail list for the YouTube kit (retained matters, client agencies)
+content/guardrails.private.json
+
+# Canvas weekly discussion assistant: never commit course rosters,
+# student posts, or drafts containing student work.
 config.json
 bundles/
 drafts/

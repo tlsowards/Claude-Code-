@@ -1,0 +1,19 @@
+{
+  "snapshotNote": "The online catalog below is read from sowardsconsulting.com at build time, so it matches the live course portal. STC course numbers are listed where they appear in Sowards Consulting documents.",
+  "upcoming": [
+    {
+      "id": "chemical-agents",
+      "title": "Chemical Agents",
+      "hours": "8 hr",
+      "format": "In-person, with POST expanded course outline.",
+      "audience": "Institution and field staff authorized to carry chemical agents",
+      "summary": "Deployment, decontamination, documentation, and liability for chemical agents in custody and field settings.",
+      "outcomes": [
+        "Deploy and decontaminate correctly",
+        "Document deployments defensibly"
+      ],
+      "status": "stc-review"
+    }
+  ],
+  "pricingNote": "Multi-course and multi-year discounts on request. Agency coordinators get a dashboard with every licensed course, one row per officer, with status and certificate links, plus roster export."
+}
