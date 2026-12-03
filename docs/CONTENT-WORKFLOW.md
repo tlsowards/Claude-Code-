@@ -56,6 +56,10 @@ One command does the whole thing when the site episode already exists: `scripts/
 2. Add an entry to `content/episodes.json` with `id`, `title`, `date`, `description`, `audioUrl` (the media library URL), `bytes` (file size in bytes), `durationSeconds`, and `briefId`.
 3. Run `npm run build`. The feed at `public/podcast/feed.xml` is regenerated. The public feed is a funnel for podcast directories: an episode appears in it 28 days after its date (`FEED_DELAY_DAYS` overrides this; `0` disables the delay), and every item carries a line pointing listeners to the app for current episodes. Subscribers always hear the newest episode in the app on the day it is published. The nightly deploy rebuilds the feed, so held-back episodes appear on schedule without a commit.
 
+## Accuracy standard for posts and kits
+
+Dr. Sowards' rule (November 13 and 16, restated by Grok on November 29 after the w48 posts): every post is checked against the opinion, and a post that quotes or characterizes a case uses the opinion's exact words. Three habits keep the briefing points inside that rule. Quote the opinion for any sequence of events or any line attributed to an officer or a party; a paraphrase of what someone said is not a quotation. Keep the holding apart from the training advice, and label the advice as advice when both sit in one paragraph. Keep facts from the decisions a court cites out of the case being taught unless the point names them as the court's comparison, in the court's words. The w48 posts needed all three corrections after delivery.
+
 ## Build the YouTube video kit
 
 The Sowards Briefing Room channel is faceless: Dr. Sowards' cloned voice over brand slides, opinion text, timelines, and training photos. The editor (a person or an AI editing tool) works from one file per brief so that nothing about a case is invented downstream.
