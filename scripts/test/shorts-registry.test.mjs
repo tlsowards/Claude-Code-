@@ -80,3 +80,9 @@ test('a single-letter initial before a capitalized name is not a sentence end', 
   assert.equal(firstSentence('Deputy J. Smith arrived. He stopped.'), 'Deputy J. Smith arrived.');
   assert.deepEqual(sentences('He got a grade of D. A new trial was ordered.'), ['He got a grade of D.', 'A new trial was ordered.']);
 });
+
+test('a run of initials such as V.C. is not a sentence end', () => {
+  const text = 'The officer showed V.C. the photograph before she answered. She then said she was sure.';
+  assert.deepEqual(sentences(text), ['The officer showed V.C. the photograph before she answered.', 'She then said she was sure.']);
+  assert.equal(firstSentence('Taking the facts in his favor, the officer "showed V.C. a photo" first. Next.'), 'Taking the facts in his favor, the officer "showed V.C. a photo" first.');
+});
