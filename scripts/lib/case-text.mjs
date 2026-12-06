@@ -12,8 +12,10 @@ const ABBR = /\b(U\.S\.C\.|U\.S\.|v\.|No\.|Nos\.|n\.|F\.|Supp\.|Dr\.|Mr\.|Mrs\.|
 // William A. Fletcher), not a sentence end. A lone letter after a lower-case word (a grade of F. A new trial...) still ends the sentence.
 const INITIAL = /(?<=\b[A-Z][a-z]+\s)([A-Z])\.(?=\s+[A-Z])/g;
 const MARK = '\u0001';
+// A run of single capital letters with periods (V.C., J.D.) is a set of initials, wherever it sits in the sentence.
+const INITIALS = /\b(?:[A-Z]\.){2,}/g;
 function protect(s) {
-  return s.replace(ABBR, (m) => m.replace(/\./g, MARK)).replace(INITIAL, `$1${MARK}`);
+  return s.replace(ABBR, (m) => m.replace(/\./g, MARK)).replace(INITIALS, (m) => m.replace(/\./g, MARK)).replace(INITIAL, `$1${MARK}`);
 }
 function restore(s) {
   return s.replace(new RegExp(MARK, 'g'), '.');
