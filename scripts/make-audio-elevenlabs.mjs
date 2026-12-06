@@ -31,7 +31,9 @@ if (!id || !voice || !apiKey) {
 }
 
 const { brief, text } = loadNarration(root, id, isCase ? 'case' : 'brief');
-const chunks = chunkText(text, 9000);
+// Requests stay short: the voice model has skipped whole sentences inside long requests, so each request
+// carries at most about 2,500 characters and scripts/check-audio-elevenlabs.mjs compares the result with the text.
+const chunks = chunkText(text, 2500);
 
 const work = resolve(outDir, `${id}-elevenlabs`);
 mkdirSync(work, { recursive: true });

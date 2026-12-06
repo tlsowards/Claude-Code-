@@ -34,6 +34,7 @@ function speakable(s) {
     .replace(/\bU\.S\.C\./g, 'U S C')
     .replace(/\bU\.S\.\b/g, 'U S')
     .replace(/\bv\.\s/g, 'versus ')
+    .replace(/\bvs\.\s/g, 'versus ') // "People vs. West" as the plea transcript spells it
     .replace(/\bNo\.\s/g, 'number ')
     .replace(/\bsection (\d+)([a-z])\b/gi, (m, n, l) => `section ${n} ${l}`)
     .replace(/\(\d+(st|nd|rd|th) Cir\. (\d{4})\)/g, '')
