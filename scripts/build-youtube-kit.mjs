@@ -309,7 +309,7 @@ function buildKit(brief, usedShorts) {
 
   if (shortsOnly.length) {
     h(2, 'Shorts-only cases');
-    p('These decisions are unpublished or are orders rather than opinions, so they get Shorts and a post but no long video. Cut from the weekly narration segment for the case.');
+    p('These decisions get Shorts and a post but no long video this week; unpublished decisions and orders never get one, and a published decision listed here was left out of the week\'s videos by choice. Cut from the weekly narration segment for the case.');
     shortsOnly.forEach((c, i) => {
       const { items: list, note } = shortsFor(c, 'the weekly narration');
       note.forEach((line) => p(line));
