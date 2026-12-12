@@ -196,5 +196,16 @@
     "briefId": "2026-w49",
     "audioUrl": "https://sowardsconsulting.com/wp-content/uploads/2026/12/2026-12-05-use-of-force-case-law-update.mp3",
     "durationSeconds": 915
+  },
+  {
+    "id": "2026-12-12",
+    "title": "Use of Force Case Law Update: December 6 to 12, 2026",
+    "date": "2026-12-12",
+    "description": "The Ninth Circuit published a qualified immunity decision this week that splits one encounter down the middle. In Q.M. v. County of Los Angeles, two sheriff's deputies answering a \"245 now\" call held three fourteen year old robbery victims at gunpoint, searched and handcuffed them, and put them in patrol cars on the mistaken belief that they were the armed suspects. The court held that the deputies had reasonable suspicion when they arrived and did not have to stop when the frisk was clean, when the boys said they were kids, or when the crowd said they were victims; pointing guns and tight handcuffs were not excessive on those facts. But for the five to ten minutes the boys stayed in handcuffs after the deputies knew they were not suspects, qualified immunity was denied, because the rule that a detention ends when the reason for it ends \"has been clearly established for decades.\" The court also threw out the equal protection claim and the district court's use of outside reports to infer the deputies' motive. From the other circuits, carried from last week, the Sixth Circuit in Gino v. Voytovick held that a takedown of a passenger who pulled away from handcuffs at a traffic stop was proportional to her active resistance, over a dissent that read the same body camera recording as showing a subject who had stopped resisting. The Supreme Court decided nothing on force, and no California court published a police force decision.",
+    "file": "2026-12-12-use-of-force-case-law-update.mp3",
+    "bytes": 19900182,
+    "briefId": "2026-w50",
+    "audioUrl": "https://sowardsconsulting.com/wp-content/uploads/2026/12/2026-12-12-use-of-force-case-law-update.mp3",
+    "durationSeconds": 1244
   }
 ]
