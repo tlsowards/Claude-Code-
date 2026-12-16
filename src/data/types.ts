@@ -22,6 +22,11 @@ export interface BriefCase {
   trainIt: string;
   /** Verification limits carried over from the research. Internal: not shown to readers, read aloud, or copied into the video kit. */
   caution?: string;
+  /**
+   * Shorts written for the video kit, used ahead of the kit builder's mechanical windows when a
+   * four-sentence cut of a segment would leave the court's line unsaid. Not shown to readers or read aloud.
+   */
+  shorts?: { segment: string; question?: string; hook: string; body: string }[];
 }
 
 export type CourtKey =

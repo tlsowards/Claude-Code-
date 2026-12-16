@@ -13,7 +13,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadUsedShorts, angles, planShorts, shortsNote, withoutDisposition } from './lib/shorts-registry.mjs';
+import { loadUsedShorts, angles, planShorts, shortsNote, withoutDisposition, questionFor } from './lib/shorts-registry.mjs';
 import { COMMENT_ASK, COMMENT_ASK_AUDIO, SUBSCRIBE_ASK_AUDIO } from './lib/channel.mjs';
 import { firstSentence, sentences } from './lib/case-text.mjs';
 
@@ -194,14 +194,21 @@ function buildKit(brief, usedShorts) {
       ['Dissent', c.dissent],
       ['What was not decided', c.notDecided],
     ];
-    const plan = planShorts({ used: usedShorts, caseName: shortName(c), candidates: angles(pool, { sentences, name: shortName(c) }), want: 2 });
+    // A Short the editor wrote for the brief (case.shorts) comes before the mechanical windows. The
+    // mechanical window is the segment's first sentence plus the next three, which can set up a
+    // point the paragraph resolves only later; a written Short must say where the court drew the
+    // line, in the opinion's words (Dr. Sowards, December 2026). It still goes through the no-repeat check.
+    const written = (c.shorts ?? []).map((s) => ({ segment: s.segment, question: s.question ?? questionFor(s.segment, shortName(c)), hook: s.hook, body: s.body, cut: null }));
+    const plan = planShorts({ used: usedShorts, caseName: shortName(c), candidates: [...written, ...angles(pool, { sentences, name: shortName(c) })], want: 2 });
     const items = plan.shorts.map((s) => [
       `Question (on screen, first two seconds): ${s.question}`,
       `Hook (on screen and spoken): ${s.hook}`,
       `Body: ${s.body}`,
       `Card: ${cite(c)}`,
       `Close (spoken and on screen): "${COMMENT_ASK}" then "Subscribe and follow for a new case every week." Full brief and training points in the Sowards Briefing Room, link in bio.`,
-      `Cut from: ${s.cut} of ${label}, or re-record from this text in the same voice.`,
+      s.cut
+        ? `Cut from: ${s.cut} of ${label}, or re-record from this text in the same voice.`
+        : 'Re-record from this text in the same voice. This Short was written for the kit so that it covers the whole point, and it is not a contiguous cut of the narration.',
     ]);
     return { items, note: shortsNote(plan, shortName(c)) };
   };
@@ -309,7 +316,7 @@ function buildKit(brief, usedShorts) {
 
   if (shortsOnly.length) {
     h(2, 'Shorts-only cases');
-    p('These decisions are unpublished or are orders rather than opinions, so they get Shorts and a post but no long video. Cut from the weekly narration segment for the case.');
+    p('These decisions get Shorts and a post but no long video this week; unpublished decisions and orders never get one, and a published decision listed here was left out of the week\'s videos by choice. Cut from the weekly narration segment for the case.');
     shortsOnly.forEach((c, i) => {
       const { items: list, note } = shortsFor(c, 'the weekly narration');
       note.forEach((line) => p(line));
