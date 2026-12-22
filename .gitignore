@@ -10,3 +10,15 @@ audio-out
 
 # Private guardrail list for the YouTube kit (retained matters, client agencies)
 content/guardrails.private.json
+
+# Canvas weekly discussion assistant: never commit course rosters,
+# student posts, or drafts containing student work.
+config.json
+bundles/
+drafts/
+reviews/
+posts/
+grades/
+*.env
+__pycache__/
+*.pyc

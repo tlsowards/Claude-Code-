@@ -40,6 +40,7 @@ Copy `.env.example` to `.env` to set the public URL, the audio host, and the Mai
 | `src/config.ts` | Site name, contact details, and environment-driven settings. |
 | `src/styles.css` | Brand tokens (navy, red, gold, Inter, Montserrat) and layout. |
 | `docs/` | Content workflow, deployment, and roadmap. |
+| `canvas_weekly/` | Weekly Canvas discussion assistant: read a course's discussion thread, draft replies, and grade the week. Separate from the app; see its [README](canvas_weekly/README.md). |
 
 ## Deployment
 
@@ -54,3 +55,4 @@ Merging to `main` deploys the app to GitHub Pages automatically. See [Deployment
 - [Site integration](docs/SITE-INTEGRATION.md): what the app reads from sowardsconsulting.com and what still needs to change on the site.
 - [Market landscape and growth plan](docs/MARKET-AND-GROWTH.md): who competes for the same sign-ups, where Sowards is different, and how to draw people to the app.
 - [YouTube niche scrub](docs/YOUTUBE-NICHE-SCRUB.md): the lanes scored for a faceless channel, the recommended three pillars, and the Pocket prompt set answered.
+- [Weekly Canvas discussion assistant](canvas_weekly/README.md): reading a course's discussion thread, drafting replies, and grading the week.
