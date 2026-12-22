@@ -23,17 +23,39 @@ export function loadNarration(root, id, kind = 'brief') {
   return { brief, text };
 }
 
+/**
+ * Split a paragraph into sentences. A sentence ends at a period, question mark, or exclamation mark,
+ * followed by any closing quotation marks or brackets, then whitespace or the end of the paragraph.
+ * Every character of the paragraph lands in exactly one sentence, so nothing a court said is dropped
+ * because it sat inside quotation marks.
+ */
+export function splitSentences(p) {
+  const out = [];
+  const re = /[.!?]+["'\u201d\u2019)\]]*(?=\s|$)/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(p)) !== null) {
+    const end = m.index + m[0].length;
+    const s = p.slice(last, end).trim();
+    if (s) out.push(s);
+    last = end;
+  }
+  const rest = p.slice(last).trim();
+  if (rest) out.push(rest);
+  return out;
+}
+
 export function chunkText(text, limit) {
   const chunks = [];
   let cur = '';
   for (const p of text.split(/\n\s*\n/)) {
     if (p.length > limit) {
-      for (const sentence of p.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [p]) {
-        if ((cur + ' ' + sentence).length > limit) { chunks.push(cur.trim()); cur = sentence; } else cur += ' ' + sentence;
+      for (const sentence of splitSentences(p)) {
+        if (cur && (cur + ' ' + sentence).length > limit) { chunks.push(cur.trim()); cur = sentence; } else cur = cur ? cur + ' ' + sentence : sentence;
       }
       continue;
     }
-    if ((cur + '\n\n' + p).length > limit) { chunks.push(cur.trim()); cur = p; } else cur = cur ? cur + '\n\n' + p : p;
+    if (cur && (cur + '\n\n' + p).length > limit) { chunks.push(cur.trim()); cur = p; } else cur = cur ? cur + '\n\n' + p : p;
   }
   if (cur.trim()) chunks.push(cur.trim());
   return chunks;
