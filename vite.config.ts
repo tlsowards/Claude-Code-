@@ -32,6 +32,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,xml,woff2}'],
+        // The app bundle carries the briefs and passed Workbox's 2 MiB precache default with week 52;
+        // keep precaching it so the app still opens offline.
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // Large images are fetched on demand, not precached on install.
         globIgnores: ['**/podcast/cover.png', '**/icons/icon-1024.png'],
         navigateFallback: `${base}index.html`,
