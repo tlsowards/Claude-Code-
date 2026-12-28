@@ -218,5 +218,16 @@
     "briefId": "2026-w51",
     "audioUrl": "https://sowardsconsulting.com/wp-content/uploads/2026/12/2026-12-19-use-of-force-case-law-update.mp3",
     "durationSeconds": 2428
+  },
+  {
+    "id": "2026-12-26",
+    "title": "Use of Force Case Law Update: December 20 to 26, 2026",
+    "date": "2026-12-26",
+    "description": "A holiday week with no published force decision anywhere on the beat, but three unpublished Ninth Circuit memoranda worth a briefing and one from the Seventh Circuit. In Payne v. Fulton, two Oregon deputies lost qualified immunity over the death of a handcuffed, prone man in March 2020, because Drummond v. City of Anaheim \"clearly established, on a virtually identical set of facts\" that pressing weight on the neck and torso of a handcuffed person who cries for air is excessive; the court declined to say whether the Fourth or the Fourteenth Amendment applied along the \"custodial continuum,\" and a visiting district judge dissented after watching the videos. In Russell v. Zysman, three Nevada corrections officers could not get a complaint dismissed that alleged a two-week course of retaliation ending in force used to remove a privacy curtain from a cell, because injurious force against an inmate in his cell \"without significant provocation from [the prisoner] or warning from the officers\" is clearly established as unlawful. In Melton v. County of Maricopa, the court affirmed summary judgment for the County on a failure to train claim after a fatal shooting, holding that deputies' testimony and a prior incident report proved they were trained to announce a less-lethal gun before firing even though \"[t]he absence of written training material\" left nothing on paper, and that a training slide reading \"Your life is not my fault\" was \"too attenuated from the injury\" because the deputies tried to de-escalate first. And in Arquero v. City of Chicago, the Seventh Circuit granted qualified immunity to two officers who shot a man who had just exchanged gunfire with a drive-by shooter and turned toward their unmarked car, holding that a security video that missed the decisive three seconds was \"less than definitive\" but still fixed enough, and that officers \"are entitled to reasonable leeway to permit them time to perceive that the threat level has diminished.\" None of the four is binding precedent. The Ninth Circuit also published Ixta v. Arnett, a divided qualified immunity decision about a photo lineup that is outside this update's force beat and is noted, not briefed.",
+    "file": "2026-12-26-use-of-force-case-law-update.mp3",
+    "bytes": 40468494,
+    "briefId": "2026-w52",
+    "audioUrl": "https://sowardsconsulting.com/wp-content/uploads/2026/12/2026-12-26-use-of-force-case-law-update.mp3",
+    "durationSeconds": 2529
   }
 ]
