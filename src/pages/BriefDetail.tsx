@@ -44,9 +44,15 @@ export default function BriefDetail() {
         <div className="meta">Decisions from {formatRange(brief.coverageStart, brief.coverageEnd)}</div>
         <p className="lead" style={{ marginTop: 12 }}>{brief.summary}</p>
 
+        {caseCount === 0 && (
+          <div className="callout">
+            <strong>No new case law this week.</strong> No decision in the courts checked fell within the update's scope, so there is no new episode, video, or post for this week. The next brief covers the following week.
+          </div>
+        )}
+
         {canAccess && (
           <div className="btn-row no-print">
-            <button className="btn" onClick={() => window.print()}>Print roll call brief</button>
+            {caseCount > 0 && <button className="btn" onClick={() => window.print()}>Print roll call brief</button>}
             <button className="btn secondary" onClick={() => shareBrief(brief.title, brief.summary)}>Share with your training sergeant</button>
           </div>
         )}
@@ -72,18 +78,20 @@ export default function BriefDetail() {
                 <CaseCard c={previewCase} briefId={brief.id} />
               </section>
             )}
-            <Paywall what={`every case in this brief, ${caseCount} this week`} />
+            {caseCount > 0 && <Paywall what={`every case in this brief, ${caseCount} this week`} />}
           </>
         )}
 
         {canAccess && (
           <>
-            <nav className="toc" aria-label="Sections">
-              {brief.sections.filter((s) => s.cases.length > 0).map((s) => (
-                <a key={s.heading} href={`#${slug(s.heading)}`}>{s.heading}</a>
-              ))}
-              <a href="#application">Training application</a>
-            </nav>
+            {caseCount > 0 && (
+              <nav className="toc" aria-label="Sections">
+                {brief.sections.filter((s) => s.cases.length > 0).map((s) => (
+                  <a key={s.heading} href={`#${slug(s.heading)}`}>{s.heading}</a>
+                ))}
+                {brief.applications.length > 0 && <a href="#application">Training application</a>}
+              </nav>
+            )}
 
             {brief.sections.filter((s) => s.cases.length > 0).map((s) => (
               <section key={s.heading} id={slug(s.heading)}>
@@ -95,16 +103,18 @@ export default function BriefDetail() {
               </section>
             ))}
 
-            <section id="application">
-              <div className="section-title"><h2>Training application</h2></div>
-              <p className="meta">The points to take into a briefing room or training block this week.</p>
-              {brief.applications.map((a, i) => (
-                <div className="card" key={i}>
-                  <h3>{i + 1}. {a.title}</h3>
-                  <p style={{ marginBottom: 0 }}>{a.body}</p>
-                </div>
-              ))}
-            </section>
+            {brief.applications.length > 0 && (
+              <section id="application">
+                <div className="section-title"><h2>Training application</h2></div>
+                <p className="meta">The points to take into a briefing room or training block this week.</p>
+                {brief.applications.map((a, i) => (
+                  <div className="card" key={i}>
+                    <h3>{i + 1}. {a.title}</h3>
+                    <p style={{ marginBottom: 0 }}>{a.body}</p>
+                  </div>
+                ))}
+              </section>
+            )}
 
             {brief.quiz && brief.quiz.length > 0 && <Quiz questions={brief.quiz} />}
           </>
@@ -113,7 +123,7 @@ export default function BriefDetail() {
         <p><Link to="/briefs">All weekly briefs</Link></p>
       </div>
 
-      {canAccess && (
+      {canAccess && caseCount > 0 && (
         <div className="print-only roll-call">
           <div className="roll-call-head">
             <div><strong>{site.name}</strong> · Weekly Use of Force Roll Call Brief · {formatDate(brief.date)}</div>

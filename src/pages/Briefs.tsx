@@ -34,7 +34,7 @@ export default function Briefs() {
           <Link key={b.id} to={`/briefs/${b.id}`} className="card card-link">
             <h2>{b.title}</h2>
             <div className="meta">
-              Decisions from {formatRange(b.coverageStart, b.coverageEnd)} · {count} {count === 1 ? 'case' : 'cases'}
+              Decisions from {formatRange(b.coverageStart, b.coverageEnd)} · {count === 0 ? 'no new case law' : `${count} ${count === 1 ? 'case' : 'cases'}`}
             </div>
             <p style={{ marginTop: 8, marginBottom: 0 }}>{b.summary}</p>
           </Link>
