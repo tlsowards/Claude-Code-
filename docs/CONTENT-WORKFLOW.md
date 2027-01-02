@@ -20,6 +20,15 @@ Every piece of content is a JSON file under `content/`. Nothing is hard-coded in
 7. Add three `quiz` questions: `q`, four `options`, the `answer` index, and a `teach` sentence shown after the reader answers.
 8. Run `npm run build`. The build fails if the JSON is malformed. Each case also gets its own page at `/briefs/<brief id>/<case id>` and an entry in the sitemap.
 
+### A week with no new case law
+
+Dr. Sowards' rule (December 30, 2026): when the Saturday research finds no new decision within the update's scope, the week is still put down in the app. Nothing is padded, carried forward, or filled with older decisions to make a week look full.
+
+1. Create the week's brief file as usual, with `summary` saying that no new case law was found in the courts checked and that there is no new episode, video, or post for the week. All four `sections` stay with empty `cases` arrays; a section `note` may record what was checked (internal). `applications` is an empty list, `episodeIds` is an empty list, and there is no `quiz`.
+2. Fill `coverage` with what was checked and the dates, as for any week. Decisions outside the scope (for example an investigations case) can be described in a section note so the record shows they were seen.
+3. No narration, no audio, no `episodes.json` entry, no video kit, and nothing for Grok to post. The app shows the week on the briefs list as "no new case law" and the brief page carries a standing line that says so.
+4. The status board in the Dropbox handoff folder records the week the same way: no new case law, no new postings.
+
 ### Voice
 
 Briefs are written for the general training population, not to any one person. Neutral third person, no first-person narration. Every case ends with practice and training points. Do not invent citations, docket numbers, or links. If the opinion was not read, say so in `caution`.
